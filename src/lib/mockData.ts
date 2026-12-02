@@ -339,11 +339,11 @@ export const events: Event[] = [
   { id: "e1", title: "This is GameDev", type: "ТРАНСЛЯЦИИ", date: "Everyday", location: "Twitch", description: "Тени неонового кода, ритмы компиляции — всё это геймдев. Разбираем архитектуру, создаём HUD-интерфейсы и строим цифровые миры.", streamUrl: "https://www.twitch.tv/lana_lux" },
   {
     id: "e7",
-    title: "PGL Masters Bucharest 2026",
+    title: "PGL Major Singapore 2026",
     type: "ТУРНИРЫ",
-    date: "24.10.2026 - 31.10.2026",
-    location: "Бухарест, Румыния",
-    description: `В PGL Masters Bucharest примут участие 16 команд: 12 пригласят по рейтингу Valve, еще 4 пройдут через региональные отборы. Призовой фонд турнира — $625 тысяч, из которых $200 тысяч заберет победитель.`,
+    date: "24.11.2026 - 13.12.2026",
+    location: "Калланг, Сингапур",
+    description: `PGL Major Singapore 2026 — второй мейджор по Counter-Strike 2 в 2026 году. В турнире примут участие 32 коллектива. Призовой фонд мажора составляет $1 250 000. Соревнование пройдет в три швейцарских этапа, после которых 8 сильнейших команд выйдут в плей-офф (single-elimination).`,
     streamUrl: "https://www.twitch.tv/cs2_paragon_ru"
   },
   {
