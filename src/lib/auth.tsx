@@ -126,15 +126,28 @@ async function loadMe(token: string): Promise<CyberUser | null> {
 export function startOAuth(provider: 'github' | 'twitch', linkUserId?: string) {
   const nonce = Math.random().toString(36).slice(2, 10);
   const state = btoa(linkUserId ? `link:${linkUserId}:${nonce}` : `new:${nonce}`);
-  const cb    = `${API}/api/auth`;
+  
+  // Исправляем путь: стандартный callback для NextAuth — /api/auth/callback/github
+  const cb = `${API}/api/auth/callback`;
 
   if (provider === 'github') {
     if (!GH_ID) { alert('VITE_GITHUB_CLIENT_ID не задан.'); return; }
-    const p = new URLSearchParams({ client_id: GH_ID, redirect_uri: `${cb}/github/callback`, scope: 'read:user user:email', state });
+    const p = new URLSearchParams({ 
+      client_id: GH_ID, 
+      redirect_uri: `${cb}/github`, // ← теперь это /api/auth/callback/github
+      scope: 'read:user user:email', 
+      state 
+    });
     window.location.href = `https://github.com/login/oauth/authorize?${p}`;
   } else {
     if (!TW_ID) { alert('VITE_TWITCH_CLIENT_ID не задан.'); return; }
-    const p = new URLSearchParams({ client_id: TW_ID, redirect_uri: `${cb}/twitch/callback`, response_type: 'code', scope: 'user:read:email', state });
+    const p = new URLSearchParams({ 
+      client_id: TW_ID, 
+      redirect_uri: `${cb}/twitch`, // ← теперь это /api/auth/callback/twitch
+      response_type: 'code', 
+      scope: 'user:read:email', 
+      state 
+    });
     window.location.href = `https://id.twitch.tv/oauth2/authorize?${p}`;
   }
 }
