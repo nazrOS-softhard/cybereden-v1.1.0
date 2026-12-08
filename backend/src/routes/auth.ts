@@ -1,5 +1,3 @@
-
-
 import { Router, Request, Response } from 'express';
 import axios from 'axios';
 import jwt from 'jsonwebtoken';
@@ -112,6 +110,10 @@ router.get('/callback/github', async (req: Request, res: Response): Promise<any>
     return res.redirect(`${FRONT}/auth-callback?token=${signToken(user.id)}`);
   } catch (err: any) {
     console.error('[GitHub OAuth]', err.message);
+    // ДОБАВЛЕНО: вывод ответа от GitHub для диагностики
+    if (err.response?.data) {
+      console.error('[GitHub OAuth] Response data:', JSON.stringify(err.response.data));
+    }
     return res.redirect(`${FRONT}?auth_error=github_failed`);
   }
 });
@@ -155,6 +157,10 @@ router.get('/callback/twitch', async (req: Request, res: Response): Promise<any>
     return res.redirect(`${FRONT}/auth-callback?token=${signToken(user.id)}`);
   } catch (err: any) {
     console.error('[Twitch OAuth]', err.message);
+    // ДОБАВЛЕНО: вывод ответа от Twitch для диагностики
+    if (err.response?.data) {
+      console.error('[Twitch OAuth] Response data:', JSON.stringify(err.response.data));
+    }
     return res.redirect(`${FRONT}?auth_error=twitch_failed`);
   }
 });
