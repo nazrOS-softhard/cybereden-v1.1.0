@@ -1,4 +1,3 @@
-
 import { Router, Request, Response } from 'express';
 import axios from 'axios';
 import jwt from 'jsonwebtoken';
@@ -75,13 +74,13 @@ async function linkAccount(userId: string, data: {
 router.get('/github', (_req: Request, res: Response) => {
   const params = new URLSearchParams({
     client_id:    process.env.GITHUB_CLIENT_ID!,
-    redirect_uri: `${process.env.API_URL}/api/auth/github/callback`,
+    redirect_uri: `${process.env.API_URL}/api/auth/callback/github`,
     scope:        'read:user user:email',
   });
   res.json({ url: `https://github.com/login/oauth/authorize?${params}` });
 });
 
-router.get('/github/callback', async (req: Request, res: Response): Promise<any> => {
+router.get('/callback/github', async (req: Request, res: Response): Promise<any> => {
   const { code, state } = req.query as Record<string, string>;
   const FRONT = process.env.FRONTEND_URL!;
   if (!code) return res.redirect(`${FRONT}?auth_error=missing_code`);
@@ -90,7 +89,7 @@ router.get('/github/callback', async (req: Request, res: Response): Promise<any>
     const tokenRes = await axios.post(
       'https://github.com/login/oauth/access_token',
       { client_id: process.env.GITHUB_CLIENT_ID, client_secret: process.env.GITHUB_CLIENT_SECRET,
-        code, redirect_uri: `${process.env.API_URL}/api/auth/github/callback` },
+        code, redirect_uri: `${process.env.API_URL}/api/auth/callback/github` },
       { headers: { Accept: 'application/json' } }
     );
     const accessToken: string = tokenRes.data.access_token;
@@ -119,13 +118,13 @@ router.get('/github/callback', async (req: Request, res: Response): Promise<any>
 
 router.get('/twitch', (_req: Request, res: Response) => {
   const params = new URLSearchParams({
-    client_id: process.env.TWITCH_CLIENT_ID!, redirect_uri: `${process.env.API_URL}/api/auth/twitch/callback`,
+    client_id: process.env.TWITCH_CLIENT_ID!, redirect_uri: `${process.env.API_URL}/api/auth/callback/twitch`,
     response_type: 'code', scope: 'user:read:email',
   });
   res.json({ url: `https://id.twitch.tv/oauth2/authorize?${params}` });
 });
 
-router.get('/twitch/callback', async (req: Request, res: Response): Promise<any> => {
+router.get('/callback/twitch', async (req: Request, res: Response): Promise<any> => {
   const { code, state } = req.query as Record<string, string>;
   const FRONT = process.env.FRONTEND_URL!;
   if (!code) return res.redirect(`${FRONT}?auth_error=missing_code`);
@@ -133,7 +132,7 @@ router.get('/twitch/callback', async (req: Request, res: Response): Promise<any>
   try {
     const tokenRes = await axios.post('https://id.twitch.tv/oauth2/token', null, {
       params: { client_id: process.env.TWITCH_CLIENT_ID, client_secret: process.env.TWITCH_CLIENT_SECRET,
-        code, grant_type: 'authorization_code', redirect_uri: `${process.env.API_URL}/api/auth/twitch/callback` },
+        code, grant_type: 'authorization_code', redirect_uri: `${process.env.API_URL}/api/auth/callback/twitch` },
     });
     const accessToken: string = tokenRes.data.access_token;
     if (!accessToken) throw new Error('No Twitch access token');
